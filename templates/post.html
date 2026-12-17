@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %} 
+<article class="post-full"> 
+<h1>{{ post.title }}</h1> 
+<p class="author">Автор: <a href="/users/{{ post.author }}">{{ post.author 
+}}</a></p> 
+<p class="content">{{ post.content }}</p> 
+<p class="stats">Просмотры: {{ post.views }} | Лайки: {{ post.likes }}</p> 
+<h3>Комментарии:</h3> 
+{% if comments %} 
+{% for comment in comments %} 
+<div class="comment"> 
+<strong>{{ comment.author }}:</strong> {{ comment.content }} 
+</div> 
+{% endfor %} 
+{% else %} 
+<p>Комментариев пока нет.</p> 
+{% endif %} 
+<hr /> 
+<h4>Добавить комментарий (опционально)</h4> 
+<form action="/posts/{{ post.id }}/comment" method="post"> 
+<input type="text" name="author" placeholder="Ваше имя" required><br> 
+<textarea name="content" placeholder="Комментарий" 
+required></textarea><br> 
+<button type="submit">Отправить</button> 
+</form> 
+<a href="/">← Назад к ленте</a> 
+</article> 
+{% endblock %} 

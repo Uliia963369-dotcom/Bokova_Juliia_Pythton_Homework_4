@@ -1,0 +1,8 @@
+templates/quote.html 
+{% extends "base.html" %} 
+{% block content %} 
+<h1>Случайная цитата</h1> 
+<blockquote>{{ quote }}</blockquote> 
+<p>&mdash; {{ author }}</p> 
+<a href="/">← Назад к ленте</a> 
+{% endblock %}

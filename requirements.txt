@@ -1,0 +1,6 @@
+fastapi # библиотеки создание приложения
+uvicorn # запуск приложения
+sqlalchemy # работа с базой данных
+jinja2 # отображение
+requests # отправка HTTP-запросов
+python-multipart # обработка HTML-форм в FastAPI

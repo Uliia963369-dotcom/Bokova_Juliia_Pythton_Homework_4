@@ -1,0 +1,19 @@
+templates/user.html 
+{% extends "base.html" %} 
+{% block content %} 
+<h1>Все посты пользователя {{ username }}</h1> 
+{% if posts %} 
+{% for post in posts %} 
+<article class="post-preview"> 
+<h2>{{ post.title }}</h2> 
+<p class="content-preview">{{ post.content[:50] }}{% if post.content|length > 50 
+%}...{% endif %}</p> 
+<p class="stats">Просмотры: {{ post.views }} | Лайки: {{ post.likes }}</p> 
+<a href="/posts/{{ post.id }}">Подробнее</a> 
+</article> 
+{% endfor %} 
+{% else %} 
+<p>У этого пользователя пока нет постов.</p> 
+{% endif %} 
+<a href="/">← Назад к ленте</a> 
+{% endblock %}
